@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-BARAKA | Kamis de Prière Premium — البركة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="C:\Users\hp\OneDrive\Documents\projet-Ecomerce/css/style.css">
+</head>
+<body>
+
+    <!-- Barre Promo -->
+    <div class="promo-bar">
+        🚚 Livraison rapide dans les <strong>58 Wilayas</strong> &nbsp;|&nbsp;
+        💳 Paiement à la livraison &nbsp;|&nbsp;
+        ✅ Qualité 100% garantie
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Produit ajouté au panier</span>
+    </div>
+
+    <!-- Admin notification badge -->
+    <div id="admin-notif" class="admin-notification" onclick="window.open('admine.html','_blank')" title="Nouvelles commandes en attente">
+        <i class="fas fa-bell"></i>
+        <span id="admin-count">0</span>
+    </div>
+
+    <!-- WhatsApp bouton flottant -->
+    <a href="https://wa.me/213772289731" target="_blank" class="whatsapp-float" title="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="wa-tooltip">Besoin d'aide ?</span>
+    </a>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-moon"></i>
+                <span>EL-BARAKA</span>
+                <span class="logo-arabic">البركة</span>
+            </a>
+            <nav class="main-nav">
+                <a href="#collection">Collection</a>
+                <a href="#engagement">Notre Histoire</a>
+                <a href="https://web.facebook.com/boutique.el.baraka"
+                   target="_blank"
+                   class="social-nav-link"
+                   title="Facebook El Bareka DZ — البركة">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://www.instagram.com/boutiqueelbaraka.dz/"
+                   target="_blank"
+                   class="social-nav-link"
+                   title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-orders" onclick="toggleOrdersHistory()">
+                    <i class="fas fa-history"></i>
+                    <span>Mes Commandes</span>
+                </button>
+                <button class="cart-trigger" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-star"></i> Collection Exclusive 2026</span>
+            <h1 class="hero-title">Élégance &amp;<br><span>Spiritualité</span></h1>
+            <span class="hero-arabic">كِساء الصلاة الأصيل</span>
+            <p class="hero-description">Kamis de prière authentiques — Qualité premium pour votre dévotion</p>
+            <div class="hero-cta">
+                <button class="btn-primary" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">
+                    <i class="fas fa-tshirt"></i> Découvrir la Collection
+                </button>
+                <a href="https://wa.me/213772289731" target="_blank" class="btn-secondary">
+                    <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+                </a>
+            </div>
+            <div class="hero-features">
+                <span class="hero-feat"><i class="fas fa-check-circle"></i> Coton premium</span>
+                <span class="hero-feat"><i class="fas fa-check-circle"></i> 5 couleurs exclusives</span>
+                <span class="hero-feat"><i class="fas fa-check-circle"></i> Tailles 8ans → 16ans</span>
+                <span class="hero-feat"><i class="fas fa-check-circle"></i> Livraison 58 Wilayas</span>
+            </div>
+        </div>
+        <div class="hero-background"><div class="hero-pattern"></div></div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <i class="fas fa-shipping-fast"></i>
+                    <div>
+                        <h4>Livraison Rapide</h4>
+                        <p>58 Wilayas couvertes</p>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h4>Paiement Sécurisé</h4>
+                        <p>À la livraison uniquement</p>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <h4>Qualité Premium</h4>
+                        <p>Kamis authentiques</p>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <h4>Support WhatsApp</h4>
+                        <p>Réponse rapide garantie</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="collection" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos Kamis de Prière</h2>
+                <p>Choisissez votre couleur et votre taille — أثواب الصلاة</p>
+            </div>
+
+            <div class="filters-container">
+                <button class="filter-btn active" onclick="filterProducts('all',this)">
+                    <i class="fas fa-th"></i> Tout Voir
+                </button>
+                <button class="filter-btn" onclick="filterProducts('blanc',this)">
+                    <span class="color-dot" style="background:#f5f5f0;border:1px solid #ccc;"></span> Blanc
+                </button>
+                <button class="filter-btn" onclick="filterProducts('bleu',this)">
+                    <span class="color-dot" style="background:#1a4d8f;"></span> Bleu
+                </button>
+                <button class="filter-btn" onclick="filterProducts('noir',this)">
+                    <span class="color-dot" style="background:#111;"></span> Noir
+                </button>
+                <button class="filter-btn" onclick="filterProducts('vert',this)">
+                    <span class="color-dot" style="background:#1a7a3c;"></span> Vert
+                </button>
+                <button class="filter-btn" onclick="filterProducts('grenat',this)">
+                    <span class="color-dot" style="background:#8b1a2b;"></span> Grenat
+                </button>
+            </div>
+
+            <div id="product-grid" class="products-grid"></div>
+        </div>
+    </section>
+
+    <!-- Engagement Section -->
+    <section id="engagement" class="engagement-section">
+        <div class="container">
+            <h2>Notre <span>Engagement</span></h2>
+            <p>Depuis 2026, EL-BARAKA vous propose des kamis de prière authentiques, confectionnés avec soin pour vous accompagner dans votre dévotion quotidienne.</p>
+            <div class="engagement-grid">
+                <div class="engagement-item">
+                    <i class="fas fa-palette"></i>
+                    <h4>Couleurs Exclusives</h4>
+                    <p>5 coloris soigneusement sélectionnés pour chaque occasion</p>
+                </div>
+                <div class="engagement-item">
+                    <i class="fas fa-truck"></i>
+                    <h4>Livraison Nationale</h4>
+                    <p>Partout en Algérie, avec suivi de commande en temps réel</p>
+                </div>
+                <div class="engagement-item">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Coton Naturel</h4>
+                    <p>Tissu 100% coton respirant, doux et résistant pour chaque prière</p>
+                </div>
+                <div class="engagement-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>Service Client</h4>
+                    <p>Disponible via WhatsApp et Facebook pour toute question</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Produit -->
+    <div class="modal-overlay" id="product-modal-overlay" onclick="closeProductModal()"></div>
+    <div class="modal-container product-modal" id="product-modal">
+        <div class="modal-header">
+            <h3 id="modal-product-title">Kamis de Prière</h3>
+            <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="product-modal-body"></div>
+    </div>
+
+    <!-- Modal Historique Commandes -->
+    <div class="orders-modal-wrap" id="orders-modal-wrap">
+        <div class="orders-modal-overlay" onclick="toggleOrdersHistory()"></div>
+        <div class="orders-modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-history"></i> Mes Commandes</h3>
+                <button class="modal-close" onclick="toggleOrdersHistory()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="orders-history-content"></div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Mon Panier</h3>
+            <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="cart-body">
+            <!-- Articles panier -->
+            <div id="cart-items" class="cart-items-list"></div>
+
+            <!-- Commande en cours -->
+            <div id="current-order-status" class="order-status-widget">
+                <div class="status-header">
+                    <div class="status-info">
+                        <i class="fas fa-box"></i>
+                        <div>
+                            <strong>Commande en cours</strong>
+                            <span id="order-tracking-id" class="tracking-id"></span>
+                        </div>
+                    </div>
+                    <span id="order-status-badge" class="status-badge"></span>
+                </div>
+                <div class="status-timeline" id="status-timeline"></div>
+                <div id="order-actions" class="order-actions"></div>
+            </div>
+
+            <hr class="cart-divider">
+
+            <!-- Formulaire livraison -->
+            <div class="checkout-section">
+                <h4 class="section-title"><i class="fas fa-truck"></i> Informations de Livraison</h4>
+
+                <div class="checkout-form">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-user"></i> Nom Complet *</label>
+                        <input type="text" id="c-name" class="form-input" placeholder="Votre nom complet">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-phone"></i> Téléphone *</label>
+                        <input type="tel" id="c-phone" class="form-input" placeholder="0X XX XX XX XX">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-map-marker-alt"></i> Wilaya *</label>
+                            <select id="c-wilaya" class="form-input" onchange="handleWilayaChange()">
+                                <option value="">Sélectionnez votre Wilaya</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-home"></i> Adresse Complète *</label>
+                        <textarea id="c-address" class="form-input" rows="2" placeholder="Numéro, Rue, Quartier..."></textarea>
+                    </div>
+
+                    <div class="notification-pref">
+                        <h5><i class="fas fa-bell"></i> Notification de commande par :</h5>
+                        <div class="notif-options">
+                            <label class="notif-option">
+                                <input type="checkbox" id="notif-whatsapp" checked>
+                                <span><i class="fab fa-whatsapp"></i> WhatsApp</span>
+                            </label>
+                            <label class="notif-option">
+                                <input type="checkbox" id="notif-email">
+                                <span><i class="fas fa-envelope"></i> Email</span>
+                            </label>
+                        </div>
+                        <div id="email-field" style="display:none; margin-top:10px">
+                            <label class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="c-email" class="form-input" placeholder="votre@email.com">
+                        </div>
+                    </div>
+
+                    <div class="delivery-info">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Livraison estimée : <strong>2-4 jours ouvrables</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="price-summary">
+                <div class="price-row">
+                    <span>Sous-total</span>
+                    <span id="subtotal-amount">0 DA</span>
+                </div>
+                <div class="price-row">
+                    <span><i class="fas fa-truck"></i> Livraison</span>
+                    <span id="shipping-amount">— DA</span>
+                </div>
+                <div class="price-row total-row">
+                    <span>Total</span>
+                    <span id="total-amount">0 DA</span>
+                </div>
+            </div>
+            <button class="btn-checkout" onclick="submitOrder()">
+                <i class="fas fa-check-circle"></i> Confirmer la Commande
+            </button>
+            <div class="payment-methods">
+                <span>💳 Paiement à la livraison</span>
+                <div class="payment-icons">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EL-BARAKA <small style="font-size:16px;color:var(--accent)">البركة</small></h3>
+                    <p>L'élégance spirituelle depuis 2026</p>
+                    <div class="social-links">
+                        <a href="https://web.facebook.com/boutique.el.baraka"
+                           target="_blank" class="social-link fb"
+                           title="Facebook El Bareka DZ / البركة">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/boutiqueelbaraka.dz/"
+                           target="_blank" class="social-link ig"
+                           title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/213772289731"
+                           target="_blank" class="social-link wa"
+                           title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#collection"><i class="fas fa-tshirt"></i> Notre Collection</a></li>
+                        <li><a href="#engagement"><i class="fas fa-heart"></i> Notre Histoire</a></li>
+                        <li><a href="https://wa.me/213772289731" target="_blank"><i class="fab fa-whatsapp"></i> Commander</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Direct</h4>
+                    <ul>
+                        <li>
+                            <a href="https://wa.me/213772289731" target="_blank">
+                                <i class="fab fa-whatsapp" style="color:var(--whatsapp)"></i>
+                                +213 77 228 97 31
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://web.facebook.com/boutique.el.baraka"target="_blank">
+                                <i class="fab fa-facebook" style="color:#1877f2"></i>
+                                El bareka dz البركة
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EL-BARAKA | البركة. Tous droits réservés.</p>
+                <a href="admine.html" target="_blank" class="admin-link">
+                    <i class="fas fa-lock"></i> Administration
+                </a>
+            </div>
+        </div>
+    </footer>
+
+ <script src="C:\Users\hp\OneDrive\Documents\projet-Ecomerce/app.js"></script>
+ <script src="C:\Users\hp\OneDrive\Documents\projet-Ecomerce/css/style.css"></script>
+</body>
+</html>
